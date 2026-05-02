@@ -18,6 +18,17 @@ qt_add_qml_module(appcourse_part3
         Main.qml
 )
 
+target_sources(appcourse_part3 PRIVATE
+    domain/chunk.cpp
+    domain/chunk.hpp
+    domain/file.cpp
+    domain/file.hpp
+    domain/peer.cpp
+    domain/peer.hpp
+    domain/transfer_session.cpp
+    domain/transfer_session.hpp
+)
+
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.
