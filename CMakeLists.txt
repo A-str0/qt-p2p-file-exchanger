@@ -4,7 +4,7 @@ project(course_part3 VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Network Sql Widgets)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
@@ -12,13 +12,11 @@ qt_add_executable(appcourse_part3
     main.cpp
 )
 
-qt_add_qml_module(appcourse_part3
-    URI course_part3
-    QML_FILES
-        Main.qml
-)
-
 target_sources(appcourse_part3 PRIVATE
+    application/ports/transfer_log_repository.hpp
+    application/transfer_service.cpp
+    application/transfer_service.hpp
+    application/transfer_types.hpp
     domain/chunk.cpp
     domain/chunk.hpp
     domain/file.cpp
@@ -27,6 +25,26 @@ target_sources(appcourse_part3 PRIVATE
     domain/peer.hpp
     domain/transfer_session.cpp
     domain/transfer_session.hpp
+    infrastructure/app_config.cpp
+    infrastructure/app_config.hpp
+    infrastructure/sql_transfer_log_repository.cpp
+    infrastructure/sql_transfer_log_repository.hpp
+    infrastructure/tcp_transfer_connection.cpp
+    infrastructure/tcp_transfer_connection.hpp
+    infrastructure/tcp_transfer_server.cpp
+    infrastructure/tcp_transfer_server.hpp
+    presentation/app_view_model.cpp
+    presentation/app_view_model.hpp
+    presentation/main_window.cpp
+    presentation/main_window.hpp
+    presentation/main_window.ui
+    presentation/settings_dialog.cpp
+    presentation/settings_dialog.hpp
+    presentation/settings_dialog.ui
+)
+
+target_include_directories(appcourse_part3 PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -41,7 +59,7 @@ set_target_properties(appcourse_part3 PROPERTIES
 )
 
 target_link_libraries(appcourse_part3
-    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Network Qt6::Sql Qt6::Widgets
 )
 
 install(TARGETS appcourse_part3
